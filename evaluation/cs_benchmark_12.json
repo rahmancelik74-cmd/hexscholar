@@ -1,0 +1,221 @@
+{
+  "benchmark_name": "HexScholar CS-12 Structured Literature Extraction Benchmark",
+  "version": "1.0",
+  "description": "12 Computer Science abstracts across 4 subfields (NLP/LLMs, Computer Vision & Medical AI, Graph ML & Code Intelligence, Edge AI & Systems) designed with deliberate parameter omissions to test extraction precision, schema formatting, and 'Not Explicitly Stated' hallucination resistance.",
+  "preset_groups": [
+    {
+      "id": "nlp_rag",
+      "name": "NLP & Retrieval-Augmented LLMs (3 Papers)",
+      "paper_ids": ["P1", "P2", "P3"]
+    },
+    {
+      "id": "vision_med",
+      "name": "Computer Vision & Medical AI (3 Papers)",
+      "paper_ids": ["P4", "P5", "P6"]
+    },
+    {
+      "id": "graph_code",
+      "name": "Graph ML & Software Engineering (3 Papers)",
+      "paper_ids": ["P7", "P8", "P9"]
+    },
+    {
+      "id": "edge_systems",
+      "name": "Edge AI & Systems Optimization (3 Papers)",
+      "paper_ids": ["P10", "P11", "P12"]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P1",
+      "domain": "NLP & LLMs",
+      "title": "CiteGuard-RAG: Self-Verifying Retrieval-Augmented Generation for Scientific QA",
+      "authors": "M. Lin, S. Rao, D. Chen",
+      "year": 2025,
+      "venue": "ACL 2025",
+      "abstract": "We propose CiteGuard-RAG, a two-stage retrieval-augmented generation architecture that couples dense passage retrieval with an entailment-based claim verifier for scientific question answering. Evaluated on 14,500 PubMedQA and SciFact queries, CiteGuard-RAG achieves 84.6% F1-score and reduces unsupported citation hallucinations by 41.2% compared to standard RAG baselines. However, the dual-pass entailment verifier introduces a 2.4x compute overhead and degrades when relevant evidence spans more than three documents.",
+      "ground_truth": {
+        "dataset": "PubMedQA, SciFact",
+        "sample_size": "14,500 queries",
+        "evaluation_metrics": ["84.6% F1-score", "41.2% reduction"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P2",
+      "domain": "NLP & LLMs",
+      "title": "SparseLoRA: Dynamic Rank Allocation for Parameter-Efficient Instruction Tuning",
+      "authors": "K. Takahashi, E. Morales",
+      "year": 2025,
+      "venue": "EMNLP 2025",
+      "abstract": "We introduce SparseLoRA, a gradient-sensitivity pruning schedule that dynamically reallocates low-rank adapter capacity across Transformer layers during instruction fine-tuning. Benchmarked on MMLU and GSM8K, SparseLoRA attains 73.8% accuracy on MMLU and 68.4% accuracy on GSM8K while training only 0.4% of base parameters. Inference latency remains 18.5 ms per token on a single NVIDIA A100 GPU. Despite strong parameter efficiency, dynamic rank pruning is sensitive to the warmup learning rate.",
+      "ground_truth": {
+        "dataset": "MMLU, GSM8K",
+        "sample_size": "Not Explicitly Stated",
+        "evaluation_metrics": ["73.8% accuracy", "68.4% accuracy"],
+        "hardware_latency": "18.5 ms per token on a single NVIDIA A100 GPU",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P3",
+      "domain": "NLP & LLMs",
+      "title": "SchemaPrompt: Grammar-Constrained Decoding for Structured Clinical Extraction",
+      "authors": "R. Alvarez, T. Ndiaye",
+      "year": 2024,
+      "venue": "NAACL 2024",
+      "abstract": "SchemaPrompt presents a finite-state grammar-constrained decoding pipeline combined with five-step few-shot prompt templates to extract medication dosages from unstructured electronic health records. Tested on 8,200 MIMIC-IV clinical notes, SchemaPrompt achieves 99.4% JSON validity and 91.2% exact match accuracy over unconstrained prompting.",
+      "ground_truth": {
+        "dataset": "MIMIC-IV",
+        "sample_size": "8,200 clinical notes",
+        "evaluation_metrics": ["99.4% JSON validity", "91.2% exact match"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": false
+      }
+    },
+    {
+      "paper_id": "P4",
+      "domain": "Computer Vision & Medical AI",
+      "title": "FastMed-ViT: Adaptive Token Merging in Vision Transformers for Chest X-Ray Triage",
+      "authors": "A. Patel, J. Okafor, H. Kim",
+      "year": 2025,
+      "venue": "IEEE TMI",
+      "abstract": "We propose FastMed-ViT, a pruned Vision Transformer with adaptive token merging designed for rapid chest radiograph triage. Evaluated on 112,120 ChestX-ray14 images, FastMed-ViT achieves 0.864 AUROC while running at 8.2 ms per image on an NVIDIA RTX 3090 GPU. However, diagnostic sensitivity degrades on rare pediatric pathologies with fewer than 200 training samples.",
+      "ground_truth": {
+        "dataset": "ChestX-ray14",
+        "sample_size": "112,120 images",
+        "evaluation_metrics": ["0.864 AUROC"],
+        "hardware_latency": "8.2 ms per image on an NVIDIA RTX 3090 GPU",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P5",
+      "domain": "Computer Vision & Medical AI",
+      "title": "EdgeDet-Nano: Distillation-Guided Object Detection for Autonomous Drones",
+      "authors": "V. Rossi, C. Wu",
+      "year": 2025,
+      "venue": "CVPR 2025",
+      "abstract": "We design EdgeDet-Nano, a lightweight anchor-free object detector trained via cross-stage feature distillation from a Swin-Large teacher network. On the MS-COCO benchmark, EdgeDet-Nano reaches 46.3% mAP at 74.5 FPS on a Jetson Orin Nano embedded module. Limitations include reduced recall on heavily occluded small objects under low-light aerial conditions.",
+      "ground_truth": {
+        "dataset": "MS-COCO",
+        "sample_size": "Not Explicitly Stated",
+        "evaluation_metrics": ["46.3% mAP"],
+        "hardware_latency": "74.5 FPS on a Jetson Orin Nano",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P6",
+      "domain": "Computer Vision & Medical AI",
+      "title": "SegBoundary-Net: Dual-Attention U-Net for Histopathology Gland Segmentation",
+      "authors": "N. Demir, F. Becker",
+      "year": 2024,
+      "venue": "MICCAI 2024",
+      "abstract": "SegBoundary-Net introduces a dual-channel boundary-aware attention U-Net architecture to improve contour delineation in digital pathology slides. Experiments on ImageNet-pretrained backbones fine-tuned across 4,850 tissue patches yield 89.7% Dice F1-score and 82.1% IoU. Although contour accuracy improves, staining variation across external hospital scanners causes a noticeable generalization gap.",
+      "ground_truth": {
+        "dataset": "ImageNet",
+        "sample_size": "4,850 tissue patches",
+        "evaluation_metrics": ["89.7% Dice F1-score", "82.1% IoU"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P7",
+      "domain": "Graph ML & Software Engineering",
+      "title": "GraphCodeRank: AST-Guided Graph Attention Reranking for Semantic Code Search",
+      "authors": "L. Zhang, B. Kowalski",
+      "year": 2025,
+      "venue": "ICSE 2025",
+      "abstract": "GraphCodeRank introduces an AST-guided Graph Attention Network to rerank retrieved source code snippets by modeling control-flow and data-dependency edges. Experiments on CodeSearchNet demonstrate a +4.7% MRR improvement over BM25 and CodeBERT baselines. The method struggles when user queries contain incomplete or syntactically invalid code fragments.",
+      "ground_truth": {
+        "dataset": "CodeSearchNet",
+        "sample_size": "Not Explicitly Stated",
+        "evaluation_metrics": ["+4.7% MRR improvement"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P8",
+      "domain": "Graph ML & Software Engineering",
+      "title": "PatchVerify-Agent: Multi-Agent Unit Test Synthesis for Automated Program Repair",
+      "authors": "S. Kaya, P. Sundaram",
+      "year": 2025,
+      "venue": "ASE 2025",
+      "abstract": "We present PatchVerify-Agent, a three-agent LLM workflow separating fault localization, patch drafting, and adversarial unit-test generation. Evaluated on HumanEval and MBPP coding benchmarks, PatchVerify-Agent achieves 79.3% pass@1 accuracy, outperforming single-prompt repair by 12.6% accuracy. However, multi-turn test regeneration increases API token consumption by 3.1x.",
+      "ground_truth": {
+        "dataset": "HumanEval, MBPP",
+        "sample_size": "Not Explicitly Stated",
+        "evaluation_metrics": ["79.3% pass@1", "12.6% accuracy"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P9",
+      "domain": "Graph ML & Software Engineering",
+      "title": "SignGNN: Scalable Subgraph Sampling for Citation Network Node Classification",
+      "authors": "O. Mensah, G. Silva",
+      "year": 2024,
+      "venue": "KDD 2024",
+      "abstract": "SignGNN proposes an importance-weighted subgraph sampler with residual sign-invariant message passing for large-scale academic citation graphs. Tested across 169,343 OGBN-Arxiv nodes and Cora, SignGNN reaches 74.9% accuracy while lowering GPU memory usage by 38.0% reduction compared to GraphSAGE.",
+      "ground_truth": {
+        "dataset": "OGBN-Arxiv, Cora",
+        "sample_size": "169,343 nodes",
+        "evaluation_metrics": ["74.9% accuracy", "38.0% reduction"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": false
+      }
+    },
+    {
+      "paper_id": "P10",
+      "domain": "Edge AI & Systems Optimization",
+      "title": "KVCompress-4Bit: Asymmetric Key-Value Cache Quantization for Long-Context Serving",
+      "authors": "Y. Park, R. Gupta",
+      "year": 2025,
+      "venue": "MLSys 2025",
+      "abstract": "We propose KVCompress-4Bit, a per-channel asymmetric 4-bit quantization scheme for Transformer key-value caches during long-context autoregressive serving. Evaluated on WikiText-103 and HotpotQA, KVCompress-4Bit achieves 5.42 perplexity with 2.8x throughput speedup and 11.4 ms per token latency on an NVIDIA L40S GPU. A primary trade-off is a 1.9% accuracy drop on needle-in-a-haystack retrieval beyond 64k tokens.",
+      "ground_truth": {
+        "dataset": "WikiText-103, HotpotQA",
+        "sample_size": "Not Explicitly Stated",
+        "evaluation_metrics": ["5.42 perplexity", "1.9% accuracy"],
+        "hardware_latency": "11.4 ms per token latency on an NVIDIA L40S GPU",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P11",
+      "domain": "Edge AI & Systems Optimization",
+      "title": "FedShield-DP: Adaptive Differential Privacy for Heterogeneous IoT Federated Learning",
+      "authors": "D. Novak, A. Yilmaz",
+      "year": 2025,
+      "venue": "IEEE IoT-J",
+      "abstract": "FedShield-DP introduces an adaptive gradient clipping mechanism with client-specific Gaussian noise scaling for non-IID federated learning on edge sensors. Benchmarked on 60,000 CIFAR-10 images across 100 simulated edge clients, FedShield-DP attains 81.4% accuracy under strict privacy budgets. However, convergence slows substantially when client dropout exceeds 30% per communication round.",
+      "ground_truth": {
+        "dataset": "CIFAR-10",
+        "sample_size": "60,000 images",
+        "evaluation_metrics": ["81.4% accuracy"],
+        "hardware_latency": "Not Explicitly Stated",
+        "limitations_present": true
+      }
+    },
+    {
+      "paper_id": "P12",
+      "domain": "Edge AI & Systems Optimization",
+      "title": "SpecRoute: Confidence-Gated Speculative Decoding for Small-to-Large LLM Cascades",
+      "authors": "J. Brooks, M. Lindholm",
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "abstract": "We develop SpecRoute, a confidence-gated routing controller that pairs a 3B draft model with a 70B verifier via adaptive token-level speculative decoding. Tested on 5,000 Natural Questions prompts, SpecRoute delivers 86.2% exact match while cutting end-to-end latency to 14.6 ms per token on dual H100 GPUs. The router requires domain-specific calibration thresholds to avoid excessive fallback calls.",
+      "ground_truth": {
+        "dataset": "Natural Questions",
+        "sample_size": "5,000 prompts",
+        "evaluation_metrics": ["86.2% exact match"],
+        "hardware_latency": "14.6 ms per token on dual H100 GPUs",
+        "limitations_present": true
+      }
+    }
+  ]
+}

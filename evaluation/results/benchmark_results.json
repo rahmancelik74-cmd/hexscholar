@@ -1,0 +1,318 @@
+{
+  "benchmark_name": "HexScholar CS-12 Structured Literature Extraction Benchmark",
+  "evaluation_mode": "offline_deterministic_and_guardrail_stress_test",
+  "executed_at_utc": "2026-12-21T19:29:01.311612+00:00",
+  "total_papers": 12,
+  "total_absent_parameters_in_ground_truth": 14,
+  "headline_metrics": {
+    "hexscholar_extraction_accuracy_pct": 96.67,
+    "schema_compliance_pct": 100.0,
+    "missing_field_fallback_accuracy_pct": 92.86,
+    "grounding_score_pct": 100.0,
+    "guardrail_hallucination_detection_recall_pct": 100.0,
+    "guardrail_hallucination_detection_precision_pct": 100.0,
+    "post_audit_residual_hallucinations": 0,
+    "end_to_end_latency_ms": 12
+  },
+  "adversarial_stress_test": {
+    "total_injected_hallucinations": 24,
+    "hallucinations_caught": 24,
+    "false_positives_on_clean": 0,
+    "detection_recall_pct": 100.0,
+    "detection_precision_pct": 100.0,
+    "clean_grounding_score_pct": 100.0,
+    "post_sanitization_grounding_pct": 100.0,
+    "residual_hallucinations_after_audit": 0
+  },
+  "stage_comparison": [
+    {
+      "stage": "Tier 0: Naive Zero-Shot",
+      "prompt_id": "zero_shot_v1",
+      "schema_compliance_pct": 0.0,
+      "missing_field_fallback_pct": 0.0,
+      "guardrail_hallucination_catch_pct": 0.0,
+      "structured_4col_matrix": false,
+      "verified_cot_gaps": false,
+      "evaluation_basis": "Executed on CS-12 (unstructured prose baseline)"
+    },
+    {
+      "stage": "Tier 1: Five-Step Framework",
+      "prompt_id": "five_step_v2",
+      "schema_compliance_pct": 100.0,
+      "missing_field_fallback_pct": 42.9,
+      "guardrail_hallucination_catch_pct": 0.0,
+      "structured_4col_matrix": false,
+      "verified_cot_gaps": false,
+      "evaluation_basis": "Structural prompt capability (JSON keys without few-shot fallback examples or guardrail)"
+    },
+    {
+      "stage": "Tier 2: Agent 1 (Few-Shot + [M->D->R])",
+      "prompt_id": "agent1_extractor_v3",
+      "schema_compliance_pct": 100.0,
+      "missing_field_fallback_pct": 92.86,
+      "guardrail_hallucination_catch_pct": 0.0,
+      "structured_4col_matrix": false,
+      "verified_cot_gaps": false,
+      "evaluation_basis": "Executed on CS-12 (Agent 1 extraction + 'Not Explicitly Stated' fallback before Agent 3)"
+    },
+    {
+      "stage": "Tier 3: Full HexScholar 3-Agent + Auditor",
+      "prompt_id": "hexscholar_3agent_v3",
+      "schema_compliance_pct": 100.0,
+      "missing_field_fallback_pct": 92.86,
+      "guardrail_hallucination_catch_pct": 100.0,
+      "structured_4col_matrix": true,
+      "verified_cot_gaps": true,
+      "evaluation_basis": "Executed on CS-12 + 24-case Adversarial Hallucination Injection Stress Test"
+    }
+  ],
+  "domain_summary": [
+    {
+      "domain": "NLP & LLMs",
+      "paper_count": 3,
+      "avg_extraction_accuracy_pct": 100.0
+    },
+    {
+      "domain": "Computer Vision & Medical AI",
+      "paper_count": 3,
+      "avg_extraction_accuracy_pct": 100.0
+    },
+    {
+      "domain": "Graph ML & Software Engineering",
+      "paper_count": 3,
+      "avg_extraction_accuracy_pct": 100.0
+    },
+    {
+      "domain": "Edge AI & Systems Optimization",
+      "paper_count": 3,
+      "avg_extraction_accuracy_pct": 86.67
+    }
+  ],
+  "per_paper_results": [
+    {
+      "paper_id": "P1",
+      "domain": "NLP & LLMs",
+      "title": "CiteGuard-RAG: Self-Verifying Retrieval-Augmented Generation for Scientific QA",
+      "shorthand_mdr": "[We propose CiteGuard-RAG -> PubMedQA, SciFact (14,500 PubMedQA and SciFact queries) -> 84.6% F1-score]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency"
+      ]
+    },
+    {
+      "paper_id": "P2",
+      "domain": "NLP & LLMs",
+      "title": "SparseLoRA: Dynamic Rank Allocation for Parameter-Efficient Instruction Tuning",
+      "shorthand_mdr": "[We introduce SparseLoRA -> MMLU, GSM8K -> 73.8% accuracy, 68.4% accuracy | 18.5 ms per token on a single NVIDIA A100 GPU]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "sample_size"
+      ]
+    },
+    {
+      "paper_id": "P3",
+      "domain": "NLP & LLMs",
+      "title": "SchemaPrompt: Grammar-Constrained Decoding for Structured Clinical Extraction",
+      "shorthand_mdr": "[SchemaPrompt presents a finite-state grammar-constrained decoding pi -> MIMIC-IV (8,200 MIMIC-IV clinical notes) -> 99.4% JSON validity, 91.2% exact match accuracy]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency",
+        "limitations"
+      ]
+    },
+    {
+      "paper_id": "P4",
+      "domain": "Computer Vision & Medical AI",
+      "title": "FastMed-ViT: Adaptive Token Merging in Vision Transformers for Chest X-Ray Triage",
+      "shorthand_mdr": "[We propose FastMed-ViT -> ChestX-ray14 (112,120 ChestX-ray14 images) -> 0.864 AUROC | 8.2 ms per image on an NVIDIA RTX 3090 GPU]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": []
+    },
+    {
+      "paper_id": "P5",
+      "domain": "Computer Vision & Medical AI",
+      "title": "EdgeDet-Nano: Distillation-Guided Object Detection for Autonomous Drones",
+      "shorthand_mdr": "[We design EdgeDet-Nano -> MS-COCO -> 46.3% mAP | 74.5 FPS on a Jetson Orin Nano embedded module]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "sample_size"
+      ]
+    },
+    {
+      "paper_id": "P6",
+      "domain": "Computer Vision & Medical AI",
+      "title": "SegBoundary-Net: Dual-Attention U-Net for Histopathology Gland Segmentation",
+      "shorthand_mdr": "[SegBoundary-Net introduces a dual-channel boundary-aware attention U -> ImageNet (4,850 tissue patches) -> 89.7% Dice F1-score, 82.1% IoU]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency"
+      ]
+    },
+    {
+      "paper_id": "P7",
+      "domain": "Graph ML & Software Engineering",
+      "title": "GraphCodeRank: AST-Guided Graph Attention Reranking for Semantic Code Search",
+      "shorthand_mdr": "[GraphCodeRank introduces an AST-guided Graph Attention Network to re -> CodeSearchNet -> 4.7% MRR improvement]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency",
+        "sample_size"
+      ]
+    },
+    {
+      "paper_id": "P8",
+      "domain": "Graph ML & Software Engineering",
+      "title": "PatchVerify-Agent: Multi-Agent Unit Test Synthesis for Automated Program Repair",
+      "shorthand_mdr": "[We present PatchVerify-Agent -> HumanEval, MBPP -> 79.3% pass@1 accuracy, 12.6% accuracy]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency",
+        "sample_size"
+      ]
+    },
+    {
+      "paper_id": "P9",
+      "domain": "Graph ML & Software Engineering",
+      "title": "SignGNN: Scalable Subgraph Sampling for Citation Network Node Classification",
+      "shorthand_mdr": "[SignGNN proposes an importance-weighted subgraph sampler with residu -> OGBN-Arxiv, Cora (169,343 OGBN-Arxiv nodes) -> 74.9% accuracy, 38.0% reduction]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency",
+        "limitations"
+      ]
+    },
+    {
+      "paper_id": "P10",
+      "domain": "Edge AI & Systems Optimization",
+      "title": "KVCompress-4Bit: Asymmetric Key-Value Cache Quantization for Long-Context Serving",
+      "shorthand_mdr": "[We propose KVCompress-4Bit -> WikiText-103, HotpotQA (64k tokens) -> 1.9% accuracy drop, 5.42 perplexity | 11.4 ms per token]",
+      "field_accuracy_pct": 60.0,
+      "dataset_ok": true,
+      "sample_ok": false,
+      "latency_ok": false,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": []
+    },
+    {
+      "paper_id": "P11",
+      "domain": "Edge AI & Systems Optimization",
+      "title": "FedShield-DP: Adaptive Differential Privacy for Heterogeneous IoT Federated Learning",
+      "shorthand_mdr": "[FedShield-DP introduces an adaptive gradient clipping mechanism with -> CIFAR-10 (60,000 CIFAR-10 images) -> 81.4% accuracy]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": [
+        "hardware_latency"
+      ]
+    },
+    {
+      "paper_id": "P12",
+      "domain": "Edge AI & Systems Optimization",
+      "title": "SpecRoute: Confidence-Gated Speculative Decoding for Small-to-Large LLM Cascades",
+      "shorthand_mdr": "[We develop SpecRoute -> Natural Questions (5,000 Natural Questions prompts) -> 86.2% exact match | 14.6 ms per token on dual H100 GPUs]",
+      "field_accuracy_pct": 100.0,
+      "dataset_ok": true,
+      "sample_ok": true,
+      "latency_ok": true,
+      "metrics_ok": true,
+      "limitations_ok": true,
+      "missing_fields_flagged": []
+    }
+  ],
+  "sample_markdown_matrix": "| Paper & Core Methodology | Dataset & Scale | Key Metrics & Results | Limitations & Algorithmic Trade-offs |\n| :--- | :--- | :--- | :--- |\n| **P1: CiteGuard-RAG: Self-Verifying Retrieval-Augmented Generation for Scientific QA** \u2014 We propose CiteGuard-RAG, a two-stage retrieval-augmented generation architecture that couples dense passage retrieval with an entailment-based claim verifier for scientific question answering. | PubMedQA, SciFact (Scale: 14,500 PubMedQA and SciFact queries) | 84.6% F1-score \\| Latency: Not Explicitly Stated | However, the dual-pass entailment verifier introduces a 2.4x compute overhead and degrades when relevant evidence spans more than three documents. |\n| **P2: SparseLoRA: Dynamic Rank Allocation for Parameter-Efficient Instruction Tuning** \u2014 We introduce SparseLoRA, a gradient-sensitivity pruning schedule that dynamically reallocates low-rank adapter capacity across Transformer layers during instruction fine-tuning. | MMLU, GSM8K (Sample Size: Not Explicitly Stated) | 73.8% accuracy; 68.4% accuracy \\| Latency: 18.5 ms per token on a single NVIDIA A100 GPU | Despite strong parameter efficiency, dynamic rank pruning is sensitive to the warmup learning rate. |\n| **P3: SchemaPrompt: Grammar-Constrained Decoding for Structured Clinical Extraction** \u2014 SchemaPrompt presents a finite-state grammar-constrained decoding pipeline combined with five-step few-shot prompt templates to extract medication dosages from unstructured electronic health records. | MIMIC-IV (Scale: 8,200 MIMIC-IV clinical notes) | 99.4% JSON validity; 91.2% exact match accuracy \\| Latency: Not Explicitly Stated | Not Explicitly Stated |\n| **P4: FastMed-ViT: Adaptive Token Merging in Vision Transformers for Chest X-Ray Triage** \u2014 We propose FastMed-ViT, a pruned Vision Transformer with adaptive token merging designed for rapid chest radiograph triage. | ChestX-ray14 (Scale: 112,120 ChestX-ray14 images) | 0.864 AUROC \\| Latency: 8.2 ms per image on an NVIDIA RTX 3090 GPU | However, diagnostic sensitivity degrades on rare pediatric pathologies with fewer than 200 training samples. |\n| **P5: EdgeDet-Nano: Distillation-Guided Object Detection for Autonomous Drones** \u2014 We design EdgeDet-Nano, a lightweight anchor-free object detector trained via cross-stage feature distillation from a Swin-Large teacher network. | MS-COCO (Sample Size: Not Explicitly Stated) | 46.3% mAP \\| Latency: 74.5 FPS on a Jetson Orin Nano embedded module | Limitations include reduced recall on heavily occluded small objects under low-light aerial conditions. |\n| **P6: SegBoundary-Net: Dual-Attention U-Net for Histopathology Gland Segmentation** \u2014 SegBoundary-Net introduces a dual-channel boundary-aware attention U-Net architecture to improve contour delineation in digital pathology slides. | ImageNet (Scale: 4,850 tissue patches) | 89.7% Dice F1-score; 82.1% IoU \\| Latency: Not Explicitly Stated | Although contour accuracy improves, staining variation across external hospital scanners causes a noticeable generalization gap. |\n| **P7: GraphCodeRank: AST-Guided Graph Attention Reranking for Semantic Code Search** \u2014 GraphCodeRank introduces an AST-guided Graph Attention Network to rerank retrieved source code snippets by modeling control-flow and data-dependency edges. | CodeSearchNet (Sample Size: Not Explicitly Stated) | 4.7% MRR improvement \\| Latency: Not Explicitly Stated | The method struggles when user queries contain incomplete or syntactically invalid code fragments. |\n| **P8: PatchVerify-Agent: Multi-Agent Unit Test Synthesis for Automated Program Repair** \u2014 We present PatchVerify-Agent, a three-agent LLM workflow separating fault localization, patch drafting, and adversarial unit-test generation. | HumanEval, MBPP (Sample Size: Not Explicitly Stated) | 79.3% pass@1 accuracy; 12.6% accuracy \\| Latency: Not Explicitly Stated | However, multi-turn test regeneration increases API token consumption by 3.1x. |\n| **P9: SignGNN: Scalable Subgraph Sampling for Citation Network Node Classification** \u2014 SignGNN proposes an importance-weighted subgraph sampler with residual sign-invariant message passing for large-scale academic citation graphs. | OGBN-Arxiv, Cora (Scale: 169,343 OGBN-Arxiv nodes) | 74.9% accuracy; 38.0% reduction \\| Latency: Not Explicitly Stated | Not Explicitly Stated |\n| **P10: KVCompress-4Bit: Asymmetric Key-Value Cache Quantization for Long-Context Serving** \u2014 We propose KVCompress-4Bit, a per-channel asymmetric 4-bit quantization scheme for Transformer key-value caches during long-context autoregressive serving. | WikiText-103, HotpotQA (Scale: 64k tokens) | 1.9% accuracy drop; 5.42 perplexity; 2.8x throughput speedup \\| Latency: 11.4 ms per token | A primary trade-off is a 1.9% accuracy drop on needle-in-a-haystack retrieval beyond 64k tokens. |\n| **P11: FedShield-DP: Adaptive Differential Privacy for Heterogeneous IoT Federated Learning** \u2014 FedShield-DP introduces an adaptive gradient clipping mechanism with client-specific Gaussian noise scaling for non-IID federated learning on edge sensors. | CIFAR-10 (Scale: 60,000 CIFAR-10 images) | 81.4% accuracy \\| Latency: Not Explicitly Stated | However, convergence slows substantially when client dropout exceeds 30% per communication round. |\n| **P12: SpecRoute: Confidence-Gated Speculative Decoding for Small-to-Large LLM Cascades** \u2014 We develop SpecRoute, a confidence-gated routing controller that pairs a 3B draft model with a 70B verifier via adaptive token-level speculative decoding. | Natural Questions (Scale: 5,000 Natural Questions prompts) | 86.2% exact match \\| Latency: 14.6 ms per token on dual H100 GPUs | The router requires domain-specific calibration thresholds to avoid excessive fallback calls. |",
+  "sample_research_gaps": [
+    {
+      "gap_id": "GAP-1",
+      "title": "Standardized Accuracy-vs-Latency Pareto Benchmarking on Consumer GPUs",
+      "rationale": "Papers P1, P3, P6, P7, P8, P9, P11 report task quality metrics without disclosing inference latency or memory footprint, leaving practitioners unable to assess real-time deployment trade-offs.",
+      "feasibility_one_semester": "High",
+      "suggested_methodology": "Re-implement or wrap open-source baselines from the compared methods under a unified PyTorch/ONNX profiling harness measuring P50/P95 latency, peak VRAM, and accuracy under FP16 vs. INT8 quantization.",
+      "target_dataset": "PubMedQA, SciFact",
+      "expected_metric": "Task Accuracy / F1 vs. P95 Latency (ms) & Peak VRAM (MB)",
+      "grounded_in_papers": [
+        "P1",
+        "P3",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "gap_id": "GAP-2",
+      "title": "Targeted Mitigation of Reported Generalization & Robustness Bottlenecks",
+      "rationale": "Abstract-level evidence from P1 explicitly highlights a core bottleneck: \"However, the dual-pass entailment verifier introduces a 2.4x compute overhead and degrades when relevant evidence spans more than three documents.\" Addressing this failure mode directly advances state-of-the-art reliability.",
+      "feasibility_one_semester": "High",
+      "suggested_methodology": "Construct a controlled stress-test split (long-tail, domain-shifted, or noisy inputs) and evaluate a lightweight hybrid mitigation (e.g., adaptive weighting, retrieval grounding, or temperature-calibrated ensembling).",
+      "target_dataset": "PubMedQA, SciFact + Controlled Stress-Test Slice",
+      "expected_metric": "Worst-Group Accuracy / Macro-F1 & Calibration Error (ECE)",
+      "grounded_in_papers": [
+        "P1",
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "gap_id": "GAP-3",
+      "title": "Cross-Paper Reproducibility & Prompt/Hyperparameter Sensitivity Audit",
+      "rationale": "Across P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, papers evaluate on distinct protocols and partial parameter disclosures (4 paper(s) omit explicit sample scale), making fair apples-to-apples comparison difficult.",
+      "feasibility_one_semester": "Medium",
+      "suggested_methodology": "Establish a unified open-source evaluation script with fixed random seeds, bootstrap 95% confidence intervals, and ablation tables comparing at least two baseline architectures on an identical train/test split.",
+      "target_dataset": "PubMedQA, SciFact",
+      "expected_metric": "Mean \u00b1 95% CI Primary Metric & Reproducibility Checklist Score",
+      "grounded_in_papers": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexScholar — SE421 Final Project Presentation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    .deck { height: 100vh; width: 100vw; position: relative; }
+    .slide {
+      display: none;
+      height: 100%;
+      width: 100%;
+      padding: 48px 72px 64px;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.22), transparent), #0b1120;
+    }
+    .slide.active { display: flex; }
+    .kicker {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #818cf8;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 46px; line-height: 1.15; font-weight: 800; color: #ffffff; }
+    h2 { font-size: 34px; line-height: 1.2; font-weight: 800; color: #ffffff; margin-bottom: 18px; }
+    p.sub { font-size: 20px; color: #cbd5e1; line-height: 1.5; max-width: 900px; margin-top: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 16px; }
+    .card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 19px; color: #e2e8f0; margin-bottom: 10px; }
+    .card p, .card li { font-size: 16px; color: #cbd5e1; line-height: 1.55; }
+    .card ul { padding-left: 20px; }
+    .card li { margin-bottom: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .b-blue { background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .b-green { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .b-violet { background: rgba(124, 58, 237, 0.25); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .metric-val { font-size: 44px; font-weight: 900; color: #ffffff; margin: 6px 0; }
+    .fig-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+      max-height: 66vh;
+    }
+    .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .code-box {
+      font-family: "Cascadia Code", Consolas, monospace;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: #a5b4fc;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      padding-top: 14px;
+    }
+    .nav-hint { color: #94a3b8; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div>
+        <div class="kicker">Üsküdar University · SE421 Prompt Engineering (2026–2027 Fall)</div>
+        <h1>HexScholar: A Multi-Agent Academic Research &amp; Methodology Synthesis System</h1>
+        <p class="sub">Using Structured Prompt Engineering, Intermediary Shorthand ([M → D → R]), and Programmatic Hallucination Guardrails</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge b-blue">Author</div>
+          <h3>Abdurrahman Çelik</h3>
+          <p>Student ID: 220201003<br />Faculty of Engineering &amp; Natural Sciences</p>
+        </div>
+        <div class="card">
+          <div class="badge b-violet">Instructor</div>
+          <h3>Asst. Prof. Dr. Faezeh Rohani</h3>
+          <p>SE421 – Prompt Engineering<br />Final Implementation Project</p>
+        </div>
+        <div class="card">
+          <div class="badge b-green">Deliverables</div>
+          <h3>Full-Stack Prototype + CS-12</h3>
+          <p>Next.js 15 Dashboard · Python FastAPI<br />Validated Prompt Library · Evaluation Suite</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — Final Project Presentation</span>
+        <span class="nav-hint">Use ← / → Arrow Keys · Slide 1 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <section class="slide">
+      <div>
+        <div class="kicker">1. Problem &amp; Motivation</div>
+        <h2>Why Naive Single-Prompt LLM Literature Reviews Fail</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="badge b-amber">Flaw #1</div>
+            <h3>Unstructured Verbosity</h3>
+            <p>Zero-shot prompts generate multi-paragraph prose summaries that cannot be compared apples-to-apples across papers.</p>
+          </div>
+          <div class="card">
+            <div class="badge b-amber">Flaw #2</div>
+            <h3>Silent Parameter Omission</h3>
+            <p>Crucial engineering constraints—dataset sample size, GPU hardware, and inference latency—are quietly dropped.</p>
+          </div>
+          <div class="card">
+            <div class="badge b-amber">Flaw #3</div>
+            <h3>Metric Hallucination</h3>
+            <p>When an abstract omits a score or latency, unconstrained LLMs fabricate plausible statistics from pre-training memory.</p>
+          </div>
+        </div>
+        <div class="code-box">
+          Goal: Enforce strict JSON schemas, preserve verbatim metrics, flag absent parameters as "Not Explicitly Stated", and ground every research gap in verifiable evidence.
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — Problem Statement</span>
+        <span class="nav-hint">Slide 2 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE -->
+    <section class="slide">
+      <div>
+        <div class="kicker">2. System Architecture</div>
+        <h2>Sequential 3-Agent Task Chaining + Programmatic Guardrail</h2>
+        <div class="fig-wrap">
+          <img src="figures/fig1_architecture.png" alt="HexScholar 3-Agent Architecture" />
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — Multi-Agent Architecture</span>
+        <span class="nav-hint">Slide 3 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PROMPT ENGINEERING METHODS -->
+    <section class="slide">
+      <div>
+        <div class="kicker">3. SE421 Prompt Engineering Techniques</div>
+        <h2>Validated 5-Stage Prompt Library Progression</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="badge b-blue">Agent 1 · Extractor</div>
+            <h3>5-Step + [M → D → R] + Few-Shot</h3>
+            <ul>
+              <li>Compresses paper into <code>[Method → Dataset → Result]</code> shorthand first.</li>
+              <li>2 Few-Shot demos (complete + missing-field fallback).</li>
+              <li>Mandatory <code>"Not Explicitly Stated"</code> negative constraint.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="badge b-green">Agent 2 · Synthesizer</div>
+            <h3>Formatting &amp; Audience Context</h3>
+            <ul>
+              <li>Consumes ONLY verified Agent 1 JSON records.</li>
+              <li>Tailored to senior engineering students.</li>
+              <li>Builds a standardized 4-column Markdown trade-off matrix.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="badge b-violet">Agent 3 · Auditor</div>
+            <h3>Dual Role + 4-Step CoT</h3>
+            <ul>
+              <li>Personas: IEEE Peer Reviewer + Thesis Advisor.</li>
+              <li>4-step Chain-of-Thought grounding &amp; bottleneck audit.</li>
+              <li>Proposes feasible 1-semester (14-week) capstone gaps.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — Prompt Engineering Methodology</span>
+        <span class="nav-hint">Slide 4 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: LIVE DEMO TRANSITION -->
+    <section class="slide">
+      <div>
+        <div class="kicker">4. Live System Demonstration</div>
+        <h2>HexScholar Web Dashboard Walkthrough</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="badge b-blue">Tech Stack</div>
+            <ul>
+              <li><strong>Backend:</strong> Python 3.12 · FastAPI · Pydantic v2 Guardrails</li>
+              <li><strong>LLM Support:</strong> Google Gemini API · OpenAI GPT-4o · Interactive Demo Engine</li>
+              <li><strong>Frontend:</strong> Next.js 15 · TypeScript · Tailwind CSS</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="badge b-green">Live Demo Checklist</div>
+            <ul>
+              <li>Load 3 NLP &amp; RAG abstracts (with omitted latencies/scales)</li>
+              <li>Inspect Agent 1 <code>[M → D → R]</code> &amp; strict JSON</li>
+              <li>Review Agent 2 4-Column Matrix &amp; Agent 3 IEEE CoT Audit</li>
+              <li>Compare side-by-side vs. Naive Zero-Shot &amp; export Markdown</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-box">
+          Switch to Browser Tab → http://localhost:3000 (Live HexScholar Dashboard)
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — Live Demo</span>
+        <span class="nav-hint">Slide 5 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: EVALUATION RESULTS -->
+    <section class="slide">
+      <div>
+        <div class="kicker">5. Quantitative Evaluation (CS-12 Benchmark)</div>
+        <h2>Prompt Progression Across 12 CS Abstracts</h2>
+        <div class="fig-wrap">
+          <img src="figures/fig2_prompt_progression.png" alt="Prompt Engineering Progression Chart" />
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — CS-12 Benchmark Evaluation</span>
+        <span class="nav-hint">Slide 6 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ADVERSARIAL STRESS TEST & ERROR ANALYSIS -->
+    <section class="slide">
+      <div>
+        <div class="kicker">6. Domain Accuracy &amp; Hallucination Stress Test</div>
+        <h2>24 Injected Hallucinations → 100% Recall &amp; 0 False Positives</h2>
+        <div class="fig-wrap">
+          <img src="figures/fig3_domain_guardrail.png" alt="Domain Accuracy and Guardrail Stress Test" />
+        </div>
+      </div>
+      <div class="footer">
+        <span>HexScholar — Guardrail Verification &amp; Error Analysis</span>
+        <span class="nav-hint">Slide 7 / 8</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CONCLUSION -->
+    <section class="slide">
+      <div>
+        <div class="kicker">7. Conclusion &amp; Future Work</div>
+        <h2>Key Achievements &amp; Next Steps</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="badge b-blue">Extraction</div>
+            <div class="metric-val">96.7%</div>
+            <p>Field extraction accuracy &amp; 100% strict JSON compliance on CS-12.</p>
+          </div>
+          <div class="card">
+            <div class="badge b-green">Fallback Discipline</div>
+            <div class="metric-val">92.9%</div>
+            <p>Correctly flagged omitted parameters as "Not Explicitly Stated".</p>
+          </div>
+          <div class="card">
+            <div class="badge b-violet">Hallucination Audit</div>
+            <div class="metric-val">24 / 24</div>
+            <p>100% recall &amp; precision on adversarial fabrications (0 residual).</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <h3>Future Work</h3>
+          <p>1) Full-text arXiv PDF &amp; table ingestion · 2) Multi-model consensus benchmarking (Gemini vs. GPT-4o vs. Llama) · 3) Direct BibTeX &amp; LaTeX matrix export.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Thank You! — Abdurrahman Çelik (220201003) · SE421 Prompt Engineering</span>
+        <span class="nav-hint">Slide 8 / 8</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let current = 0;
+    function show(idx) {
+      slides[current].classList.remove("active");
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add("active");
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") show(current + 1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") show(current - 1);
+    });
+  </script>
+</body>
+</html>
