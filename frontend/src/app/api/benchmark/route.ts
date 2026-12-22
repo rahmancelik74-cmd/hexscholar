@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs";
-import path from "node:path";
+import bundledBenchmark from "@/data/benchmark_results.json";
 
 const FASTAPI_URL = process.env.FASTAPI_URL || "http://127.0.0.1:8000";
 
@@ -14,11 +13,7 @@ export async function GET() {
       return NextResponse.json(await res.json());
     }
   } catch {
-    // Fallback to local benchmark JSON file
+    // Fallback to bundled CS-12 benchmark results (works seamlessly on Vercel)
   }
-  const resultsPath = path.resolve(process.cwd(), "..", "evaluation", "results", "benchmark_results.json");
-  if (fs.existsSync(resultsPath)) {
-    return NextResponse.json(JSON.parse(fs.readFileSync(resultsPath, "utf-8")));
-  }
-  return NextResponse.json({ status: "not_generated" }, { status: 404 });
+  return NextResponse.json(bundledBenchmark);
 }

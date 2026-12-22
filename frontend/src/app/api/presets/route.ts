@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs";
-import path from "node:path";
+import bundledPresets from "@/data/cs_benchmark_12.json";
 
 const FASTAPI_URL = process.env.FASTAPI_URL || "http://127.0.0.1:8000";
 
@@ -14,11 +13,7 @@ export async function GET() {
       return NextResponse.json(await res.json());
     }
   } catch {
-    // Fallback to local evaluation JSON file
+    // Fallback to bundled CS-12 dataset (works seamlessly on Vercel)
   }
-  const datasetPath = path.resolve(process.cwd(), "..", "evaluation", "cs_benchmark_12.json");
-  if (fs.existsSync(datasetPath)) {
-    return NextResponse.json(JSON.parse(fs.readFileSync(datasetPath, "utf-8")));
-  }
-  return NextResponse.json({ benchmark_name: "CS-12", preset_groups: [], papers: [] });
+  return NextResponse.json(bundledPresets);
 }
