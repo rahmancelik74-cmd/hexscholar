@@ -231,7 +231,7 @@ def build_report() -> None:
         ("Group number", "Individual Project (Solo)", False),
         ("Group members", "Abdurrahman Çelik – 220201003", False),
         ("Submitted by", "Abdurrahman Çelik", False),
-        ("Presentation video", "[PASTE YOUR UNLISTED YOUTUBE VIDEO LINK HERE BEFORE SUBMITTING ON STIX]", True),
+        ("Presentation video", "https://youtu.be/VIeiL_isrJs", False),
         ("App / code link (optional)", "https://github.com/rahmancelik74-cmd/hexscholar", False),
         ("Date", "25.12.2026", False),
     ]
