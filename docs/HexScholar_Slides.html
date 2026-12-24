@@ -1,330 +1,751 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HexScholar — SE421 Final Project Presentation</title>
+  <title>HexScholar — SE421 Prompt Engineering Final Presentation (Reveal.js)</title>
+
+  <!-- Reveal.js v6.0.2 (Offline Local Vendor Bundle) -->
+  <link rel="stylesheet" href="vendor/reveal.js/dist/reset.css" />
+  <link rel="stylesheet" href="vendor/reveal.js/dist/reveal.css" />
+  <link rel="stylesheet" href="vendor/reveal.js/dist/theme/black.css" id="theme" />
+  <link rel="stylesheet" href="vendor/reveal.js/dist/plugin/highlight/monokai.css" />
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --r-background-color: #070b14;
+      --r-main-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --r-heading-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --r-code-font: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --r-main-font-size: 24px;
+      --r-main-color: #e2e8f0;
+      --r-heading-color: #ffffff;
+      --r-heading-text-transform: none;
+      --r-link-color: #818cf8;
+      --r-link-color-hover: #a5b4fc;
+      --accent-indigo: #6366f1;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-violet: #a78bfa;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+    }
+
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b1120;
-      color: #f1f5f9;
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
+      background-color: #070b14;
     }
-    .deck { height: 100vh; width: 100vw; position: relative; }
-    .slide {
-      display: none;
+
+    .reveal-viewport {
+      background:
+        radial-gradient(ellipse 75% 48% at 50% -10%, rgba(99, 102, 241, 0.24), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 95% 105%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        #070b14;
+      background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+    }
+
+    .reveal .slides {
+      text-align: left;
+    }
+
+    .reveal .slides section {
+      width: 100% !important;
+      max-width: 1280px !important;
       height: 100%;
-      width: 100%;
-      padding: 48px 72px 64px;
-      flex-direction: column;
-      justify-content: space-between;
-      background: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.22), transparent), #0b1120;
+      padding: 28px 56px 52px;
+      box-sizing: border-box;
+      overflow: hidden;
     }
-    .slide.active { display: flex; }
+
+    .grid-2 > *, .grid-3 > *, .grid-4 > * {
+      min-width: 0;
+    }
+
+    .reveal h1 {
+      font-size: 2.15em;
+      font-weight: 850;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px 0;
+    }
+
+    .reveal h2 {
+      font-size: 1.48em;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px 0;
+    }
+
+    .reveal h3 {
+      font-size: 0.92em;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: #f8fafc;
+    }
+
     .kicker {
-      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.56em;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #818cf8;
+      color: #a5b4fc;
       margin-bottom: 10px;
     }
-    h1 { font-size: 46px; line-height: 1.15; font-weight: 800; color: #ffffff; }
-    h2 { font-size: 34px; line-height: 1.2; font-weight: 800; color: #ffffff; margin-bottom: 18px; }
-    p.sub { font-size: 20px; color: #cbd5e1; line-height: 1.5; max-width: 900px; margin-top: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 16px; }
-    .card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 24px;
-    }
-    .card h3 { font-size: 19px; color: #e2e8f0; margin-bottom: 10px; }
-    .card p, .card li { font-size: 16px; color: #cbd5e1; line-height: 1.55; }
-    .card ul { padding-left: 20px; }
-    .card li { margin-bottom: 8px; }
-    .badge {
+
+    .kicker::before {
+      content: "";
       display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      width: 18px;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #38bdf8);
+      border-radius: 2px;
     }
-    .b-blue { background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
-    .b-green { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .b-violet { background: rgba(124, 58, 237, 0.25); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
-    .b-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .metric-val { font-size: 44px; font-weight: 900; color: #ffffff; margin: 6px 0; }
-    .fig-wrap {
-      flex: 1;
+
+    .subtitle {
+      font-size: 0.88em;
+      color: #cbd5e1;
+      line-height: 1.45;
+      max-width: 960px;
+      margin: 0 0 26px 0;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #ffffff 15%, #a5b4fc 58%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
+    }
+
+    .card-accent-blue { border-top: 3px solid #3b82f6; }
+    .card-accent-green { border-top: 3px solid #10b981; }
+    .card-accent-violet { border-top: 3px solid #8b5cf6; }
+    .card-accent-amber { border-top: 3px solid #f59e0b; }
+    .card-accent-cyan { border-top: 3px solid #06b6d4; }
+
+    .card p, .card li {
+      font-size: 0.68em;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .card ul {
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.52em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .pill-blue   { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
+    .pill-green  { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .pill-violet { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.45); }
+    .pill-amber  { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .pill-rose   { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+
+    .callout {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      background: rgba(30, 27, 75, 0.45);
+      font-size: 0.68em;
+      color: #e0e7ff;
+      line-height: 1.45;
+    }
+
+    .fig-frame {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 10px;
-      max-height: 66vh;
+      max-height: 490px;
+      overflow: hidden;
     }
-    .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .code-box {
-      font-family: "Cascadia Code", Consolas, monospace;
-      background: #020617;
-      border: 1px solid #334155;
+
+    .fig-frame img {
+      margin: 0 !important;
+      max-height: 465px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .ui-frame {
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 12px;
-      padding: 16px 20px;
-      font-size: 15px;
-      color: #a5b4fc;
-      line-height: 1.5;
-      margin-top: 12px;
+      padding: 6px;
+      box-sizing: border-box;
+      max-width: 100%;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
-    .footer {
+
+    .ui-frame img {
+      margin: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 360px !important;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .ui-caption {
+      font-size: 0.56em;
+      color: #94a3b8;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .kpi-value {
+      font-size: 2.0em;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 4px 0 6px;
+    }
+
+    .reveal pre {
+      width: 100%;
+      margin: 8px 0 0 0;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.52em;
+      line-height: 1.45;
+    }
+
+    .reveal pre code {
+      padding: 16px 18px;
+      max-height: 430px;
+      border-radius: 12px;
+    }
+
+    .slide-meta {
+      position: absolute;
+      bottom: 16px;
+      left: 44px;
+      right: 140px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      font-size: 0.46em;
       color: #64748b;
-      border-top: 1px solid #1e293b;
-      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 8px;
     }
-    .nav-hint { color: #94a3b8; font-weight: 600; }
+
+    .reveal .progress {
+      height: 4px;
+      color: #6366f1;
+    }
+
+    .reveal .slide-number {
+      font-family: var(--r-code-font);
+      font-size: 13px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 4px 9px;
+      right: 18px;
+      bottom: 12px;
+      color: #cbd5e1;
+    }
+
+    .shortcuts-hint {
+      font-family: var(--r-code-font);
+      font-size: 0.48em;
+      color: #64748b;
+      margin-top: 22px;
+    }
+
+    .shortcuts-hint kbd {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body>
-  <div class="deck">
-    <!-- SLIDE 1: TITLE -->
-    <section class="slide active">
-      <div>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: HERO TITLE -->
+      <section data-transition="fade">
         <div class="kicker">Üsküdar University · SE421 Prompt Engineering (2026–2027 Fall)</div>
-        <h1>HexScholar: A Multi-Agent Academic Research &amp; Methodology Synthesis System</h1>
-        <p class="sub">Using Structured Prompt Engineering, Intermediary Shorthand ([M → D → R]), and Programmatic Hallucination Guardrails</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="badge b-blue">Author</div>
-          <h3>Abdurrahman Çelik</h3>
-          <p>Student ID: 220201003<br />Faculty of Engineering &amp; Natural Sciences</p>
-        </div>
-        <div class="card">
-          <div class="badge b-violet">Instructor</div>
-          <h3>Asst. Prof. Dr. Faezeh Rohani</h3>
-          <p>SE421 – Prompt Engineering<br />Final Implementation Project</p>
-        </div>
-        <div class="card">
-          <div class="badge b-green">Deliverables</div>
-          <h3>Full-Stack Prototype + CS-12</h3>
-          <p>Next.js 15 Dashboard · Python FastAPI<br />Validated Prompt Library · Evaluation Suite</p>
-        </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — Final Project Presentation</span>
-        <span class="nav-hint">Use ← / → Arrow Keys · Slide 1 / 8</span>
-      </div>
-    </section>
+        <h1><span class="gradient-text">HexScholar</span>: Multi-Agent Academic Research &amp; Methodology Synthesis</h1>
+        <p class="subtitle">
+          Eliminating verbosity, parameter omission, and metric hallucination in scientific literature reviews
+          through <strong>3-Agent Task Chaining</strong>, <strong>[M → D → R] Shorthand</strong>, and
+          <strong>Programmatic Grounding Guardrails</strong>.
+        </p>
 
-    <!-- SLIDE 2: PROBLEM -->
-    <section class="slide">
-      <div>
-        <div class="kicker">1. Problem &amp; Motivation</div>
-        <h2>Why Naive Single-Prompt LLM Literature Reviews Fail</h2>
         <div class="grid-3">
-          <div class="card">
-            <div class="badge b-amber">Flaw #1</div>
-            <h3>Unstructured Verbosity</h3>
-            <p>Zero-shot prompts generate multi-paragraph prose summaries that cannot be compared apples-to-apples across papers.</p>
+          <div class="card card-accent-blue">
+            <span class="pill pill-blue">Author</span>
+            <h3>Abdurrahman Çelik</h3>
+            <p>Student ID: <strong>220201003</strong><br />Faculty of Engineering &amp; Natural Sciences</p>
           </div>
-          <div class="card">
-            <div class="badge b-amber">Flaw #2</div>
-            <h3>Silent Parameter Omission</h3>
-            <p>Crucial engineering constraints—dataset sample size, GPU hardware, and inference latency—are quietly dropped.</p>
+          <div class="card card-accent-violet">
+            <span class="pill pill-violet">Instructor</span>
+            <h3>Asst. Prof. Dr. Faezeh Rohani</h3>
+            <p>Course: SE421 – Prompt Engineering<br />Option 2: Implementation Project</p>
           </div>
-          <div class="card">
-            <div class="badge b-amber">Flaw #3</div>
-            <h3>Metric Hallucination</h3>
-            <p>When an abstract omits a score or latency, unconstrained LLMs fabricate plausible statistics from pre-training memory.</p>
+          <div class="card card-accent-green">
+            <span class="pill pill-green">Deliverables</span>
+            <h3>Full-Stack System + CS-12</h3>
+            <p>Python FastAPI · Next.js 15 Dashboard<br />5-Stage Prompt Library · Evaluation Suite</p>
           </div>
         </div>
-        <div class="code-box">
-          Goal: Enforce strict JSON schemas, preserve verbatim metrics, flag absent parameters as "Not Explicitly Stated", and ground every research gap in verifiable evidence.
-        </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — Problem Statement</span>
-        <span class="nav-hint">Slide 2 / 8</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 3: ARCHITECTURE -->
-    <section class="slide">
-      <div>
-        <div class="kicker">2. System Architecture</div>
-        <h2>Sequential 3-Agent Task Chaining + Programmatic Guardrail</h2>
-        <div class="fig-wrap">
+        <div class="shortcuts-hint">
+          Presenter Controls: <kbd>→</kbd> / <kbd>←</kbd> Navigate · <kbd>S</kbd> Speaker Notes &amp; Timer · <kbd>O</kbd> Slide Overview · <kbd>F</kbd> Fullscreen · <kbd>Alt+Click</kbd> Zoom Chart
+        </div>
+
+        <aside class="notes">
+          Hello Professor Rohani and welcome to my SE421 Prompt Engineering final project presentation.
+          My name is Abdurrahman Celik, student ID 220201003. Today I am presenting HexScholar:
+          A Multi-Agent Academic Research and Methodology Synthesis System Using Structured Prompt Engineering.
+        </aside>
+      </section>
+
+      <!-- SLIDE 2: PROBLEM STATEMENT -->
+      <section>
+        <div class="kicker">01 · Problem &amp; Motivation</div>
+        <h2>Why Naive Single-Prompt LLM Literature Reviews Fail</h2>
+
+        <div class="grid-3">
+          <div class="card card-accent-amber fragment fade-up">
+            <span class="pill pill-rose">Flaw #1</span>
+            <h3>Unstructured Verbosity</h3>
+            <p>Zero-shot prompts generate multi-paragraph narrative summaries that resist apples-to-apples technical comparison across papers.</p>
+          </div>
+          <div class="card card-accent-amber fragment fade-up">
+            <span class="pill pill-rose">Flaw #2</span>
+            <h3>Silent Parameter Omission</h3>
+            <p>Critical engineering constraints—dataset sample size, GPU hardware, and inference latency—are quietly dropped from prose summaries.</p>
+          </div>
+          <div class="card card-accent-amber fragment fade-up">
+            <span class="pill pill-rose">Flaw #3</span>
+            <h3>Metric Hallucination</h3>
+            <p>When an abstract omits a benchmark figure or latency, unconstrained LLMs fabricate plausible statistics from pre-training priors.</p>
+          </div>
+        </div>
+
+        <div class="callout fragment fade-up">
+          <strong>Design Objective:</strong> Enforce strict JSON schemas, preserve verbatim quantitative metrics,
+          mandate literal <code>"Not Explicitly Stated"</code> fallbacks for omitted fields, and anchor every
+          suggested capstone research gap in verifiable source evidence.
+        </div>
+
+        <div class="slide-meta">
+          <span>HexScholar · SE421 Prompt Engineering</span>
+          <span>Problem Statement</span>
+        </div>
+
+        <aside class="notes">
+          Screening dozens of abstracts manually is slow, yet single-prompt zero-shot LLMs fail in three ways:
+          unstructured verbosity, silent omission of sample sizes or hardware latency, and metric hallucination.
+          HexScholar solves all three with structured multi-agent prompting and programmatic verification.
+        </aside>
+      </section>
+
+      <!-- SLIDE 3: ARCHITECTURE -->
+      <section>
+        <div class="kicker">02 · System Architecture</div>
+        <h2>Sequential 3-Agent Task Chaining + Grounding Guardrail</h2>
+
+        <div class="fig-frame">
           <img src="figures/fig1_architecture.png" alt="HexScholar 3-Agent Architecture" />
         </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — Multi-Agent Architecture</span>
-        <span class="nav-hint">Slide 3 / 8</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 4: PROMPT ENGINEERING METHODS -->
-    <section class="slide">
-      <div>
-        <div class="kicker">3. SE421 Prompt Engineering Techniques</div>
+        <div class="slide-meta">
+          <span>HexScholar · Architecture (Alt+Click to Zoom)</span>
+          <span>FastAPI + Pydantic v2 + Next.js 15</span>
+        </div>
+
+        <aside class="notes">
+          HexScholar replaces a single monolithic prompt with three specialized sequential agents:
+          Agent 1 extracts strict JSON using [M -> D -> R] shorthand and few-shot examples;
+          the Programmatic Safety Guardrail verifies every numeric claim directly against raw abstracts;
+          Agent 2 formats verified JSON into a 4-column Markdown matrix; and Agent 3 runs dual-role CoT review.
+        </aside>
+      </section>
+
+      <!-- SLIDE 4: PROMPT ENGINEERING METHODOLOGY -->
+      <section>
+        <div class="kicker">03 · SE421 Prompt Engineering Methods</div>
         <h2>Validated 5-Stage Prompt Library Progression</h2>
+
         <div class="grid-3">
-          <div class="card">
-            <div class="badge b-blue">Agent 1 · Extractor</div>
+          <div class="card card-accent-blue fragment fade-up">
+            <span class="pill pill-blue">Agent 1 · Extractor</span>
             <h3>5-Step + [M → D → R] + Few-Shot</h3>
             <ul>
-              <li>Compresses paper into <code>[Method → Dataset → Result]</code> shorthand first.</li>
-              <li>2 Few-Shot demos (complete + missing-field fallback).</li>
-              <li>Mandatory <code>"Not Explicitly Stated"</code> negative constraint.</li>
+              <li>Compresses paper into canonical <code>[Method → Dataset → Result]</code> shorthand first.</li>
+              <li>2 contrasting Few-Shot demos (complete vs. missing latency/scale).</li>
+              <li>Strict negative constraint: literal <code>"Not Explicitly Stated"</code> fallback.</li>
             </ul>
           </div>
-          <div class="card">
-            <div class="badge b-green">Agent 2 · Synthesizer</div>
+          <div class="card card-accent-green fragment fade-up">
+            <span class="pill pill-green">Agent 2 · Synthesizer</span>
             <h3>Formatting &amp; Audience Context</h3>
             <ul>
-              <li>Consumes ONLY verified Agent 1 JSON records.</li>
-              <li>Tailored to senior engineering students.</li>
-              <li>Builds a standardized 4-column Markdown trade-off matrix.</li>
+              <li>Consumes <strong>only</strong> validated Agent 1 JSON records (task chaining).</li>
+              <li>Audience-adapted for senior undergraduate engineering students.</li>
+              <li>Builds a 4-column Markdown matrix + algorithmic trade-off insights.</li>
             </ul>
           </div>
-          <div class="card">
-            <div class="badge b-violet">Agent 3 · Auditor</div>
+          <div class="card card-accent-violet fragment fade-up">
+            <span class="pill pill-violet">Agent 3 · Auditor</span>
             <h3>Dual Role + 4-Step CoT</h3>
             <ul>
-              <li>Personas: IEEE Peer Reviewer + Thesis Advisor.</li>
-              <li>4-step Chain-of-Thought grounding &amp; bottleneck audit.</li>
-              <li>Proposes feasible 1-semester (14-week) capstone gaps.</li>
+              <li>Dual Persona: <strong>IEEE Peer Reviewer</strong> + <strong>Thesis Advisor</strong>.</li>
+              <li>4-step Chain-of-Thought: Audit → Bottlenecks → Feasibility → Gaps.</li>
+              <li>Filters proposals for realistic 14-week (1-semester) capstone budgets.</li>
             </ul>
           </div>
         </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — Prompt Engineering Methodology</span>
-        <span class="nav-hint">Slide 4 / 8</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 5: LIVE DEMO TRANSITION -->
-    <section class="slide">
-      <div>
-        <div class="kicker">4. Live System Demonstration</div>
-        <h2>HexScholar Web Dashboard Walkthrough</h2>
+        <div class="callout fragment fade-up">
+          <strong>Documented Prompt Progression:</strong>
+          <code>Stage 0 (Zero-Shot)</code> → <code>Stage 1 (5-Step)</code> → <code>Stage 2 (Agent 1 Few-Shot + [M→D→R])</code> →
+          <code>Stage 3 (Agent 2 Matrix)</code> → <code>Stage 4 (Agent 3 CoT + Guardrail)</code>
+        </div>
+
+        <div class="slide-meta">
+          <span>HexScholar · Prompt Engineering Library</span>
+          <span>backend/app/prompts.py</span>
+        </div>
+
+        <aside class="notes">
+          Walk through how each SE421 technique maps to a specific agent: Five-Step framework, intermediary shorthand
+          [M -> D -> R], positive and negative few-shot examples, audience-constrained formatting, and dual-role
+          Chain-of-Thought reasoning.
+        </aside>
+      </section>
+
+      <!-- SLIDE 5: CODE & GUARDRAIL DEEP DIVE -->
+      <section>
+        <div class="kicker">04 · Anti-Hallucination Engineering</div>
+        <h2>Deterministic Numeric &amp; Lexical Grounding Guardrail</h2>
+
         <div class="grid-2">
-          <div class="card">
-            <div class="badge b-blue">Tech Stack</div>
-            <ul>
-              <li><strong>Backend:</strong> Python 3.12 · FastAPI · Pydantic v2 Guardrails</li>
-              <li><strong>LLM Support:</strong> Google Gemini API · OpenAI GPT-4o · Interactive Demo Engine</li>
-              <li><strong>Frontend:</strong> Next.js 15 · TypeScript · Tailwind CSS</li>
-            </ul>
+          <div>
+            <span class="pill pill-blue">Agent 1 Prompt Guardrail</span>
+            <pre><code class="language-json" data-trim data-line-numbers="1-5|6-11">
+{
+  "paper_id": "EX2",
+  "shorthand_mdr": "[AST-GAT -> CodeSearchNet -> +4.7% MRR]",
+  "dataset": "CodeSearchNet",
+  "evaluation_metrics": ["+4.7% MRR over BM25 & CodeBERT"],
+  "sample_size": "Not Explicitly Stated",
+  "hardware_latency": "Not Explicitly Stated",
+  "limitations": "Not Explicitly Stated",
+  "missing_fields_flagged": [
+    "sample_size", "hardware_latency", "limitations"
+  ]
+}
+            </code></pre>
           </div>
-          <div class="card">
-            <div class="badge b-green">Live Demo Checklist</div>
-            <ul>
-              <li>Load 3 NLP &amp; RAG abstracts (with omitted latencies/scales)</li>
-              <li>Inspect Agent 1 <code>[M → D → R]</code> &amp; strict JSON</li>
-              <li>Review Agent 2 4-Column Matrix &amp; Agent 3 IEEE CoT Audit</li>
-              <li>Compare side-by-side vs. Naive Zero-Shot &amp; export Markdown</li>
-            </ul>
-          </div>
-        </div>
-        <div class="code-box">
-          Switch to Browser Tab → http://localhost:3000 (Live HexScholar Dashboard)
-        </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — Live Demo</span>
-        <span class="nav-hint">Slide 5 / 8</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 6: EVALUATION RESULTS -->
-    <section class="slide">
-      <div>
-        <div class="kicker">5. Quantitative Evaluation (CS-12 Benchmark)</div>
-        <h2>Prompt Progression Across 12 CS Abstracts</h2>
-        <div class="fig-wrap">
+          <div>
+            <span class="pill pill-violet">Python Guardrail Verification (guardrails.py)</span>
+            <pre><code class="language-python" data-trim data-line-numbers="1-6|8-14">
+def _has_lexical_grounding(claim: str, source: str) -> bool:
+    source_nums = _extract_numbers(source)
+    claim_nums  = _extract_numbers(claim)
+    # Every numeric claim MUST appear verbatim in source
+    if claim_nums and not claim_nums.issubset(source_nums):
+        return False
+
+    # Any ungrounded value is auto-sanitized & logged:
+    if not _has_lexical_grounding(val, source_text):
+        hallucinations_detected += 1
+        setattr(updated, field, "Not Explicitly Stated")
+        findings.append(AuditFinding(
+            status="HALLUCINATION_FLAGGED", field=field
+        ))
+            </code></pre>
+          </div>
+        </div>
+
+        <div class="slide-meta">
+          <span>HexScholar · Hybrid Prompt + Programmatic Verification</span>
+          <span>backend/app/guardrails.py</span>
+        </div>
+
+        <aside class="notes">
+          Prompt instructions alone cannot give a hard guarantee against stochastic hallucinations.
+          That is why HexScholar pairs Agent 1's negative few-shot examples with a deterministic Python guardrail
+          that normalizes and cross-checks every number and lexical token against the raw source abstract.
+        </aside>
+      </section>
+
+      <!-- SLIDE 6: TECH STACK & LIVE DEMO CHECKLIST -->
+      <section>
+        <div class="kicker">05 · Full-Stack Prototype &amp; Live Demo</div>
+        <h2>HexScholar Web Application Architecture</h2>
+
+        <div class="grid-2">
+          <div class="card card-accent-blue">
+            <span class="pill pill-blue">Production Tech Stack</span>
+            <h3>End-to-End Engineering Stack</h3>
+            <ul>
+              <li><strong>Backend:</strong> Python 3.12 · FastAPI · Pydantic v2 Strict Schemas</li>
+              <li><strong>LLM Engines:</strong> Google Gemini API · OpenAI GPT-4o API · Deterministic Demo Engine (zero-key testing)</li>
+              <li><strong>Frontend:</strong> Next.js 15 · TypeScript · Tailwind CSS</li>
+              <li><strong>Testing:</strong> Automated <code>pytest</code> suite + <code>next build</code> verification</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent-green">
+            <span class="pill pill-green">Live Walkthrough Steps</span>
+            <h3>What We Inspect at localhost:3000</h3>
+            <ul>
+              <li>Load <strong>NLP &amp; RAG</strong> preset (P1 CiteGuard-RAG, P2 SparseLoRA, P3 SchemaPrompt)</li>
+              <li>Verify Agent 1 <code>[M → D → R]</code>, <code>Fallback Flagged</code> badges &amp; Raw JSON</li>
+              <li>Review Agent 2 4-Column Matrix &amp; Agent 3 IEEE CoT + 15-check Audit Log</li>
+              <li>Contrast side-by-side vs. <strong>Naive Zero-Shot</strong> &amp; export <code>.MD</code> / <code>.JSON</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Live Demo Endpoint:</strong>
+          <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a>
+          &nbsp;·&nbsp; <strong>OpenAPI Docs:</strong>
+          <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">http://127.0.0.1:8000/docs</a>
+          &nbsp;·&nbsp; <strong>GitHub:</strong>
+          <a href="https://github.com/rahmancelik74-cmd/hexscholar" target="_blank" rel="noreferrer">github.com/rahmancelik74-cmd/hexscholar</a>
+        </div>
+
+        <div class="slide-meta">
+          <span>HexScholar · Full-Stack Implementation</span>
+          <span>Live Demonstration</span>
+        </div>
+
+        <aside class="notes">
+          At this point during the live recording, switch to http://localhost:3000 and run the 3-agent synthesis
+          on the NLP & RAG preset, walking through Agent 1, Agent 2, Agent 3, Zero-Shot Comparison, Prompt Library,
+          and CS-12 Evaluation tabs.
+        </aside>
+      </section>
+
+      <!-- SLIDE 7: EMBEDDED LIVE DASHBOARD SHOWCASE -->
+      <section>
+        <div class="kicker">06 · Working Prototype Preview</div>
+        <h2>HexScholar Dashboard: Agent 1 &amp; Agent 3 In Action</h2>
+
+        <div class="grid-2">
+          <div>
+            <div class="ui-frame">
+              <img src="figures/ui_agent1.png" alt="HexScholar Agent 1 Dashboard View" />
+            </div>
+            <div class="ui-caption">Agent 1: [M → D → R] Shorthand, Strict Schema &amp; Amber Fallback Badges</div>
+          </div>
+          <div>
+            <div class="ui-frame">
+              <img src="figures/ui_agent3.png" alt="HexScholar Agent 3 IEEE CoT Dashboard View" />
+            </div>
+            <div class="ui-caption">Agent 3: AUDIT PASS (100%), 4-Step CoT Trace &amp; 1-Semester Research Gaps</div>
+          </div>
+        </div>
+
+        <div class="slide-meta">
+          <span>HexScholar · Next.js 15 Dashboard (Alt+Click to Zoom)</span>
+          <span>Verified Live Capture</span>
+        </div>
+
+        <aside class="notes">
+          These live captures show the exact telemetry and transparent intermediate agent reasoning exposed in the
+          HexScholar Dashboard—highlighting 100% schema validity, 100% grounding score, and grounded capstone gaps.
+        </aside>
+      </section>
+
+      <!-- SLIDE 8: CS-12 PROMPT PROGRESSION -->
+      <section>
+        <div class="kicker">07 · Quantitative Evaluation (CS-12 Benchmark)</div>
+        <h2>Measurable Progression Across Prompt Engineering Tiers</h2>
+
+        <div class="fig-frame">
           <img src="figures/fig2_prompt_progression.png" alt="Prompt Engineering Progression Chart" />
         </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — CS-12 Benchmark Evaluation</span>
-        <span class="nav-hint">Slide 6 / 8</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 7: ADVERSARIAL STRESS TEST & ERROR ANALYSIS -->
-    <section class="slide">
-      <div>
-        <div class="kicker">6. Domain Accuracy &amp; Hallucination Stress Test</div>
-        <h2>24 Injected Hallucinations → 100% Recall &amp; 0 False Positives</h2>
-        <div class="fig-wrap">
-          <img src="figures/fig3_domain_guardrail.png" alt="Domain Accuracy and Guardrail Stress Test" />
+        <div class="slide-meta">
+          <span>HexScholar · CS-12 Benchmark (12 CS Abstracts, 60 Fields, 14 Absent Parameters)</span>
+          <span>evaluation/run_benchmark.py</span>
         </div>
-      </div>
-      <div class="footer">
-        <span>HexScholar — Guardrail Verification &amp; Error Analysis</span>
-        <span class="nav-hint">Slide 7 / 8</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 8: CONCLUSION -->
-    <section class="slide">
-      <div>
-        <div class="kicker">7. Conclusion &amp; Future Work</div>
-        <h2>Key Achievements &amp; Next Steps</h2>
-        <div class="grid-3">
-          <div class="card">
-            <div class="badge b-blue">Extraction</div>
-            <div class="metric-val">96.7%</div>
-            <p>Field extraction accuracy &amp; 100% strict JSON compliance on CS-12.</p>
+        <aside class="notes">
+          Moving from Tier 0 Zero-Shot to Tier 1 Five-Step raises JSON schema compliance from 0% to 100%.
+          Adding Agent 1's few-shot negative fallbacks raises missing-field fallback accuracy to 92.9%.
+          Completing the pipeline with Agent 3 and the programmatic guardrail achieves 100% hallucination detection recall.
+        </aside>
+      </section>
+
+      <!-- SLIDE 9: DOMAIN ACCURACY, STRESS TEST & ERROR ANALYSIS -->
+      <section>
+        <div class="kicker">08 · Stress Test &amp; Error Analysis</div>
+        <h2>Subfield Accuracy &amp; 24-Case Adversarial Hallucination Audit</h2>
+
+        <div class="fig-frame" style="max-height: 365px;">
+          <img src="figures/fig3_domain_guardrail.png" alt="Domain Accuracy and Adversarial Stress Test" style="max-height: 345px;" />
+        </div>
+
+        <div class="callout" style="margin-top: 14px;">
+          <strong>Empirical Error Analysis (Paper P10 — KVCompress-4Bit):</strong>
+          The phrase <em>"beyond 64k tokens"</em> refers to an input context window rather than dataset sample size,
+          explaining why Edge AI scored 86.7% vs. 100% across NLP, Vision, and Graph ML—demonstrating why combining
+          semantic LLM few-shot prompting with deterministic numeric guardrails outperforms either alone.
+        </div>
+
+        <div class="slide-meta">
+          <span>HexScholar · Adversarial Hallucination Injection (24/24 Caught, 0 False Positives)</span>
+          <span>Error Analysis</span>
+        </div>
+
+        <aside class="notes">
+          Across 24 adversarially injected metrics and GPU latencies, our guardrail caught 24 out of 24 with 100%
+          recall, 100% precision, and zero false positives. And our honest error analysis on P10 highlights why
+          hybrid LLM + programmatic verification is the strongest design.
+        </aside>
+      </section>
+
+      <!-- SLIDE 10: CONCLUSION & FUTURE WORK -->
+      <section data-transition="fade">
+        <div class="kicker">09 · Conclusion &amp; Future Work</div>
+        <h2>Key Achievements &amp; Roadmap</h2>
+
+        <div class="grid-4">
+          <div class="card card-accent-blue fragment fade-up">
+            <span class="pill pill-blue">Extraction</span>
+            <div class="kpi-value" style="color: #60a5fa;">96.7%</div>
+            <p>Field accuracy across CS-12 (60 experimental fields).</p>
           </div>
-          <div class="card">
-            <div class="badge b-green">Fallback Discipline</div>
-            <div class="metric-val">92.9%</div>
-            <p>Correctly flagged omitted parameters as "Not Explicitly Stated".</p>
+          <div class="card card-accent-cyan fragment fade-up">
+            <span class="pill pill-blue">Schema</span>
+            <div class="kpi-value" style="color: #38bdf8;">100%</div>
+            <p>Strict Pydantic JSON compliance with zero drift.</p>
           </div>
-          <div class="card">
-            <div class="badge b-violet">Hallucination Audit</div>
-            <div class="metric-val">24 / 24</div>
-            <p>100% recall &amp; precision on adversarial fabrications (0 residual).</p>
+          <div class="card card-accent-green fragment fade-up">
+            <span class="pill pill-green">Fallback</span>
+            <div class="kpi-value" style="color: #34d399;">92.9%</div>
+            <p>Omitted fields flagged as "Not Explicitly Stated".</p>
+          </div>
+          <div class="card card-accent-violet fragment fade-up">
+            <span class="pill pill-violet">Guardrail</span>
+            <div class="kpi-value" style="color: #c084fc;">24/24</div>
+            <p>100% recall &amp; precision on injected hallucinations.</p>
           </div>
         </div>
-        <div class="card" style="margin-top: 20px;">
-          <h3>Future Work</h3>
-          <p>1) Full-text arXiv PDF &amp; table ingestion · 2) Multi-model consensus benchmarking (Gemini vs. GPT-4o vs. Llama) · 3) Direct BibTeX &amp; LaTeX matrix export.</p>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="card">
+            <h3>Future Work</h3>
+            <ul>
+              <li>Full-text arXiv PDF &amp; LaTeX table ingestion beyond abstracts</li>
+              <li>Multi-model consensus auditing (Gemini 2.5 vs. GPT-4o vs. open-weights)</li>
+              <li>Direct BibTeX &amp; IEEE LaTeX comparative table export</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Repository &amp; Contact</h3>
+            <ul>
+              <li><strong>Code:</strong> <code>github.com/rahmancelik74-cmd/hexscholar</code></li>
+              <li><strong>Author:</strong> Abdurrahman Çelik (220201003)</li>
+              <li><strong>Course:</strong> SE421 – Prompt Engineering, Üsküdar University</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="footer">
-        <span>Thank You! — Abdurrahman Çelik (220201003) · SE421 Prompt Engineering</span>
-        <span class="nav-hint">Slide 8 / 8</span>
-      </div>
-    </section>
+
+        <div class="slide-meta">
+          <span>Thank You for Watching! — Questions Welcome</span>
+          <span>Powered by Reveal.js v6</span>
+        </div>
+
+        <aside class="notes">
+          Summarize the four headline metrics: 96.7% extraction accuracy, 100% schema compliance, 92.9% fallback
+          discipline, and 24 out of 24 adversarial hallucinations caught with zero residual fabrications.
+          Thank Professor Rohani and close the presentation.
+        </aside>
+      </section>
+
+    </div>
   </div>
 
+  <!-- Reveal.js v6 Core & Plugins (Local Offline Bundles) -->
+  <script src="vendor/reveal.js/dist/reveal.js"></script>
+  <script src="vendor/reveal.js/dist/plugin/highlight.js"></script>
+  <script src="vendor/reveal.js/dist/plugin/notes.js"></script>
+  <script src="vendor/reveal.js/dist/plugin/zoom.js"></script>
   <script>
-    const slides = document.querySelectorAll(".slide");
-    let current = 0;
-    function show(idx) {
-      slides[current].classList.remove("active");
-      current = (idx + slides.length) % slides.length;
-      slides[current].classList.add("active");
-    }
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") show(current + 1);
-      if (e.key === "ArrowLeft" || e.key === "PageUp") show(current - 1);
+    Reveal.initialize({
+      hash: true,
+      width: 1280,
+      height: 720,
+      margin: 0.03,
+      minScale: 0.2,
+      maxScale: 2.0,
+      controls: true,
+      controlsLayout: "edges",
+      controlsTutorial: false,
+      progress: true,
+      slideNumber: "c/t",
+      center: false,
+      transition: "slide",
+      backgroundTransition: "fade",
+      plugins: [RevealHighlight, RevealNotes, RevealZoom],
     });
   </script>
 </body>
