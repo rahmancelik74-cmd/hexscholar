@@ -58,6 +58,7 @@ const DEFAULT_PAPERS: PaperInput[] = [
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState<MainTab>("workbench");
+  const [activePresetId, setActivePresetId] = useState<string>("nlp_rag");
   const [papers, setPapers] = useState<PaperInput[]>(DEFAULT_PAPERS);
   const [provider, setProvider] = useState<"demo" | "gemini" | "openai">("demo");
   const [apiKey, setApiKey] = useState("");
@@ -91,6 +92,7 @@ export default function HomePage() {
     if (!grp) return;
     const matched = presets.papers.filter((p) => grp.paper_ids.includes(p.paper_id));
     if (matched.length > 0) {
+      setActivePresetId(groupId);
       setPapers(matched);
       setResult(null);
       setError(null);
@@ -99,6 +101,7 @@ export default function HomePage() {
 
   const handleAddPaper = () => {
     const nextNum = papers.length + 1;
+    setActivePresetId("custom");
     setPapers([
       ...papers,
       {
@@ -157,31 +160,33 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen pb-16">
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+      {/* Minimalist shadcn-style Sticky Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25">
-              <Hexagon className="h-5 w-5 text-white" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-700/80 bg-zinc-900 shadow-inner">
+              <Hexagon className="h-4.5 w-4.5 text-zinc-100" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight text-white">HexScholar</h1>
-                <span className="rounded-full border border-indigo-500/40 bg-indigo-950/60 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-300">
-                  SE421 Multi-Agent System
+                <h1 className="text-sm font-bold tracking-tight text-zinc-50">HexScholar</h1>
+                <span className="rounded-md border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-400">
+                  SE421 · 3-Agent Pipeline
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
-                Academic Research &amp; Methodology Synthesis Using Structured Prompt Engineering
+              <p className="text-[11px] text-zinc-500">
+                Structured Prompt Engineering &amp; Multi-Agent Literature Synthesis
               </p>
             </div>
           </div>
 
-          <nav className="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
+          <nav className="inline-flex items-center gap-1 rounded-lg border border-zinc-800/90 bg-zinc-900/70 p-1">
             <button
               onClick={() => setActiveTab("workbench")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeTab === "workbench" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                activeTab === "workbench"
+                  ? "bg-zinc-50 text-zinc-950 shadow-sm"
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               <FlaskConical className="h-3.5 w-3.5" />
@@ -189,8 +194,10 @@ export default function HomePage() {
             </button>
             <button
               onClick={() => setActiveTab("prompts")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeTab === "prompts" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                activeTab === "prompts"
+                  ? "bg-zinc-50 text-zinc-950 shadow-sm"
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
@@ -198,8 +205,10 @@ export default function HomePage() {
             </button>
             <button
               onClick={() => setActiveTab("benchmark")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeTab === "benchmark" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                activeTab === "benchmark"
+                  ? "bg-zinc-50 text-zinc-950 shadow-sm"
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               <BarChart3 className="h-3.5 w-3.5" />
@@ -212,62 +221,71 @@ export default function HomePage() {
       <main className="mx-auto max-w-7xl px-5 pt-6">
         {activeTab === "workbench" && (
           <div className="space-y-6">
-            {/* Configuration & Preset Strip */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-400">Load CS-12 Presets:</span>
-                  {(presets?.preset_groups ?? []).map((grp) => (
-                    <button
-                      key={grp.id}
-                      onClick={() => handleLoadPresetGroup(grp.id)}
-                      className="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500 hover:text-white"
-                    >
-                      {grp.name}
-                    </button>
-                  ))}
+            {/* Control Toolbar */}
+            <section className="rounded-xl border border-zinc-800/90 bg-zinc-900/45 p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                    CS-12 Presets
+                  </span>
+                  {(presets?.preset_groups ?? []).map((grp) => {
+                    const isActive = activePresetId === grp.id;
+                    return (
+                      <button
+                        key={grp.id}
+                        onClick={() => handleLoadPresetGroup(grp.id)}
+                        className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                          isActive
+                            ? "border-zinc-500 bg-zinc-800 text-zinc-50"
+                            : "border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                        }`}
+                      >
+                        {grp.name}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5">
-                    <Cpu className="h-3.5 w-3.5 text-indigo-400" />
+                  <div className="flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5">
+                    <Cpu className="h-3.5 w-3.5 text-zinc-400" />
                     <select
                       aria-label="LLM Engine Provider"
                       value={provider}
                       onChange={(e) => setProvider(e.target.value as "demo" | "gemini" | "openai")}
-                      className="bg-transparent text-xs font-medium text-slate-200 outline-none"
+                      className="bg-transparent text-xs font-medium text-zinc-200 outline-none"
                     >
-                      <option value="demo" className="bg-slate-900">
+                      <option value="demo" className="bg-zinc-950">
                         Interactive Demo Engine (No Key)
                       </option>
-                      <option value="gemini" className="bg-slate-900">
+                      <option value="gemini" className="bg-zinc-950">
                         Google Gemini API (Live LLM)
                       </option>
-                      <option value="openai" className="bg-slate-900">
+                      <option value="openai" className="bg-zinc-950">
                         OpenAI GPT-4o API (Live LLM)
                       </option>
                     </select>
                   </div>
 
                   {provider !== "demo" && (
-                    <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5">
+                    <div className="flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5">
                       <KeyRound className="h-3.5 w-3.5 text-amber-400" />
                       <input
                         type="password"
                         value={apiKey}
                         onChange={(e) => setApiKey(e.target.value)}
-                        placeholder={`${provider === "gemini" ? "Gemini" : "OpenAI"} API Key (optional if in .env)`}
-                        className="w-52 bg-transparent text-xs text-slate-200 placeholder-slate-500 outline-none"
+                        placeholder={`${provider === "gemini" ? "Gemini" : "OpenAI"} API Key`}
+                        className="w-44 bg-transparent text-xs text-zinc-200 placeholder-zinc-600 outline-none"
                       />
                     </div>
                   )}
 
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-300">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200">
                     <input
                       type="checkbox"
                       checked={includeZeroShot}
                       onChange={(e) => setIncludeZeroShot(e.target.checked)}
-                      className="rounded border-slate-600 accent-indigo-500"
+                      className="rounded border-zinc-700 accent-zinc-200"
                     />
                     Compare Zero-Shot
                   </label>
@@ -278,13 +296,16 @@ export default function HomePage() {
             {/* Input Paper Abstracts Editor */}
             <section className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-white">
-                  Input Research Paper Abstracts ({papers.length})
-                </h2>
+                <div>
+                  <h2 className="text-sm font-semibold text-zinc-100">
+                    Input Research Paper Abstracts{" "}
+                    <span className="font-mono text-xs font-normal text-zinc-500">({papers.length})</span>
+                  </h2>
+                </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleAddPaper}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Paper
@@ -292,28 +313,28 @@ export default function HomePage() {
                   <button
                     onClick={handleRunSynthesis}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-md bg-zinc-50 px-4 py-1.5 text-xs font-semibold text-zinc-950 shadow-sm transition hover:bg-zinc-200 disabled:opacity-60"
                   >
-                    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+                    {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5 fill-current" />}
                     {loading ? "Running 3-Agent Pipeline..." : "Run HexScholar 3-Agent Synthesis"}
                   </button>
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+                <div className="rounded-lg border border-rose-500/30 bg-rose-950/30 px-4 py-2.5 text-xs text-rose-200">
                   {error}
                 </div>
               )}
 
-              <div className="grid gap-3 lg:grid-cols-3">
+              <div className="grid gap-3.5 lg:grid-cols-3">
                 {papers.map((paper, idx) => (
                   <div
                     key={`${paper.paper_id}-${idx}`}
-                    className="flex flex-col rounded-xl border border-slate-800 bg-slate-900/65 p-3.5"
+                    className="flex flex-col rounded-xl border border-zinc-800/90 bg-zinc-900/45 p-3.5 transition hover:border-zinc-700/90"
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-xs font-bold text-indigo-300">
+                      <span className="rounded border border-zinc-700 bg-zinc-950 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-200">
                         {paper.paper_id}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -321,13 +342,13 @@ export default function HomePage() {
                           value={paper.venue}
                           onChange={(e) => handleUpdatePaper(idx, "venue", e.target.value)}
                           placeholder="Venue (e.g. ACL 2025)"
-                          className="w-28 rounded border border-slate-800 bg-slate-950 px-2 py-0.5 text-[11px] text-slate-300 outline-none focus:border-indigo-500"
+                          className="w-28 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-[11px] text-zinc-300 outline-none focus:border-zinc-600"
                         />
                         {papers.length > 1 && (
                           <button
                             onClick={() => handleRemovePaper(idx)}
                             aria-label={`Remove ${paper.paper_id}`}
-                            className="rounded p-1 text-slate-500 hover:bg-slate-800 hover:text-rose-400"
+                            className="rounded p-1 text-zinc-500 transition hover:bg-zinc-800 hover:text-rose-400"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -339,7 +360,7 @@ export default function HomePage() {
                       value={paper.title}
                       onChange={(e) => handleUpdatePaper(idx, "title", e.target.value)}
                       placeholder="Paper Title"
-                      className="mb-2 w-full rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-white placeholder-slate-500 outline-none focus:border-indigo-500"
+                      className="mb-2 w-full rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-zinc-100 placeholder-zinc-600 outline-none focus:border-zinc-600"
                     />
 
                     <textarea
@@ -347,7 +368,7 @@ export default function HomePage() {
                       value={paper.abstract}
                       onChange={(e) => handleUpdatePaper(idx, "abstract", e.target.value)}
                       placeholder="Paste scientific paper abstract here..."
-                      className="w-full flex-1 resize-none rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-2 text-xs leading-relaxed text-slate-300 placeholder-slate-500 outline-none focus:border-indigo-500"
+                      className="w-full flex-1 resize-none rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-xs leading-relaxed text-zinc-300 placeholder-zinc-600 outline-none focus:border-zinc-600"
                     />
                   </div>
                 ))}
@@ -356,7 +377,7 @@ export default function HomePage() {
 
             {/* Pipeline Results */}
             {result && (
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+              <section className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5">
                 <AgentPipelineView result={result} />
               </section>
             )}
@@ -367,8 +388,8 @@ export default function HomePage() {
         {activeTab === "benchmark" && <BenchmarkDashboardView benchmark={benchmark} />}
       </main>
 
-      <footer className="mx-auto mt-12 max-w-7xl border-t border-slate-800/80 px-5 pt-5 text-center text-xs text-slate-500">
-        HexScholar — Üsküdar University | SE421 Prompt Engineering (2026–2027 Fall) | Abdurrahman Çelik (220201003) |
+      <footer className="mx-auto mt-12 max-w-7xl border-t border-zinc-800/80 px-5 pt-5 text-center text-[11px] text-zinc-500">
+        HexScholar — Üsküdar University · SE421 Prompt Engineering (2026–2027 Fall) · Abdurrahman Çelik (220201003) ·
         Instructor: Asst. Prof. Dr. Faezeh Rohani
       </footer>
     </div>
