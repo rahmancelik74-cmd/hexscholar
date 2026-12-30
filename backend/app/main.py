@@ -23,7 +23,7 @@ BENCHMARK_RESULTS_PATH = ROOT_DIR / "evaluation" / "results" / "benchmark_result
 app = FastAPI(
     title="HexScholar API — Multi-Agent Academic Synthesis Engine",
     description=(
-        "SE421 Prompt Engineering Final Project (Üsküdar University) by Abdurrahman Çelik (220201003). "
+        "SE421 Prompt Engineering Final Project (Üsküdar University) by Abdurrahman Çelik. "
         "3-Agent Task Chaining pipeline with [M -> D -> R] shorthand, Few-Shot extraction, "
         "4-column comparative matrix synthesis, and IEEE CoT safety auditing."
     ),

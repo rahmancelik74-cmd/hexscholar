@@ -41,7 +41,7 @@ SCENES: list[Scene] = [
         "01_slide_title",
         (
             "Hello Professor Rohani and welcome to my SE421 Prompt Engineering final project presentation. "
-            "My name is Abdurrahman Celik, student ID 220201003, from the Faculty of Engineering and Natural Sciences "
+            "My name is Abdurrahman Celik, from the Faculty of Engineering and Natural Sciences "
             "at Uskudar University. Today I am presenting HexScholar: A Multi-Agent Academic Research and Methodology "
             "Synthesis System Using Structured Prompt Engineering."
         ),

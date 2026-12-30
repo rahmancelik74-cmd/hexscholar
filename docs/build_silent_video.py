@@ -42,7 +42,7 @@ SCENES: list[SilentScene] = [
         "01_slide_01_title",
         "Slide 1 — Title & Project Introduction",
         18,
-        "Introduce yourself (Abdurrahman Çelik, ID 220201003, SE421 Prompt Engineering, Üsküdar University) and present the project title: HexScholar — A Multi-Agent Academic Research & Methodology Synthesis System.",
+        "Introduce yourself (Abdurrahman Çelik, SE421 Prompt Engineering, Üsküdar University) and present the project title: HexScholar — A Multi-Agent Academic Research & Methodology Synthesis System.",
     ),
     SilentScene(
         "02_slide_02_problem",

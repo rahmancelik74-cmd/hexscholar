@@ -1,7 +1,7 @@
 # HexScholar — 5–10 Dakikalık Video Sunum Senaryosu & YouTube Teslim Rehberi
 
 **Ders:** SE421 – Prompt Engineering (2026–2027 Fall)  
-**Öğrenci:** Abdurrahman Çelik (220201003)  
+**Öğrenci:** Abdurrahman Çelik  
 **Hedef Süre:** ~7–8 dakika (Hocanın istediği **5–10 dakika** aralığının tam ortası)  
 **Sunum Slaytı:** `docs/HexScholar_Slides.html` dosyasını Chrome/Edge'de açıp **F11** (Tam Ekran) yap, yön tuşlarıyla (`→` / `←`) ilerle.
 
@@ -21,7 +21,7 @@
 ## Dakika Dakika Sunum Akışı (İngilizce Anlatım — Ders İngilizce Olduğu İçin Önerilir)
 
 ### [0:00 – 0:50] Slayt 1–2: Giriş & Problem Tanımı
-> "Hello Professor Rohani and everyone. My name is Abdurrahman Çelik, student ID 220201003, and today I am presenting my SE421 Prompt Engineering final project: **HexScholar — A Multi-Agent Academic Research & Methodology Synthesis System Using Structured Prompt Engineering**."
+> "Hello Professor Rohani and everyone. My name is Abdurrahman Çelik, and today I am presenting my SE421 Prompt Engineering final project: **HexScholar — A Multi-Agent Academic Research & Methodology Synthesis System Using Structured Prompt Engineering**."
 >
 > "When engineering students conduct a literature review, screening dozens of paper abstracts manually is slow. Using a general-purpose LLM with a single zero-shot prompt seems fast, but it fails in three critical ways: first, unstructured verbose paragraphs that are impossible to compare side-by-side; second, silent omission of technical constraints like sample size or hardware latency; and third, **metric hallucination**, where the model invents numbers that never existed in the abstract."
 

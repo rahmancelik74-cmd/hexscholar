@@ -7,7 +7,7 @@
 ---
 
 ### [00:00 – 00:18] Slide 1 — Title & Introduction
-Hello Professor Rohani, and hello everyone. My name is Abdurrahman Çelik, student ID 220201003, from Üsküdar University. Today, I am excited to present my SE421 Prompt Engineering final project: **HexScholar**, a multi-agent academic research and methodology synthesis system built using structured prompt engineering.
+Hello Professor Rohani, and hello everyone. My name is Abdurrahman Çelik, from Üsküdar University. Today, I am excited to present my SE421 Prompt Engineering final project: **HexScholar**, a multi-agent academic research and methodology synthesis system built using structured prompt engineering.
 
 ---
 

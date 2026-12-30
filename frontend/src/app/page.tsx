@@ -389,7 +389,7 @@ export default function HomePage() {
       </main>
 
       <footer className="mx-auto mt-12 max-w-7xl border-t border-zinc-800/80 px-5 pt-5 text-center text-[11px] text-zinc-500">
-        HexScholar — Üsküdar University · SE421 Prompt Engineering (2026–2027 Fall) · Abdurrahman Çelik (220201003) ·
+        HexScholar — Üsküdar University · SE421 Prompt Engineering (2026–2027 Fall) · Abdurrahman Çelik ·
         Instructor: Asst. Prof. Dr. Faezeh Rohani
       </footer>
     </div>

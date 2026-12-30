@@ -5,7 +5,7 @@
 
 | Zaman Aralığı | Süre | Sahne | Ne Anlatmalısın? |
 | :--- | :---: | :--- | :--- |
-| `00:00 – 00:18` | 18s | **Slide 1 — Title & Project Introduction** | Introduce yourself (Abdurrahman Çelik, ID 220201003, SE421 Prompt Engineering, Üsküdar University) and present the project title: HexScholar — A Multi-Agent Academic Research & Methodology Synthesis System. |
+| `00:00 – 00:18` | 18s | **Slide 1 — Title & Project Introduction** | Introduce yourself (Abdurrahman Çelik, SE421 Prompt Engineering, Üsküdar University) and present the project title: HexScholar — A Multi-Agent Academic Research & Methodology Synthesis System. |
 | `00:18 – 00:44` | 26s | **Slide 2 — Problem & 3 Flaws of Zero-Shot LLMs** | Explain why manual literature screening is slow and why naive single-prompt zero-shot LLMs fail in 3 ways: (1) unstructured verbosity, (2) silent omission of sample sizes & hardware latency, and (3) metric hallucination. |
 | `00:44 – 01:12` | 28s | **Slide 3 — 3-Agent Task Chaining + Guardrail Architecture** | Walk through the architecture diagram: Input abstracts -> Agent 1 (Extractor) -> Programmatic Safety & Grounding Guardrail (FastAPI + Pydantic v2) -> Agent 2 (4-Col Matrix) -> Agent 3 (IEEE Reviewer + Thesis Advisor CoT). |
 | `01:12 – 01:38` | 26s | **Slide 4 — SE421 Prompt Engineering Methods (5-Stage Library)** | Explain how SE421 techniques map to each agent: Five-Step Framework + [M -> D -> R] shorthand + Few-Shot negative examples ('Not Explicitly Stated') in Agent 1; Audience-adapted formatting in Agent 2; Dual Role + 4-step CoT in Agent 3. |
