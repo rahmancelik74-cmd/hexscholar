@@ -2,7 +2,7 @@
 
 **Course:** SE421 – Prompt Engineering (2026–2027 Fall), Üsküdar University  
 **Instructor:** Asst. Prof. Dr. Faezeh Rohani  
-**Author:** Abdurrahman Çelik (`220201003`)
+**Author:** Abdurrahman Çelik
 
 HexScholar is a structured 3-Agent Task Chaining web application and evaluation framework designed to eliminate verbosity, parameter omission, and metric hallucination during computer science literature reviews.
 
